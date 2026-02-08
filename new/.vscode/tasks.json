@@ -1,0 +1,68 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Game (cl.exe)",
+            "type": "shell",
+            "command": "cl.exe",
+            "args": [
+                "/Zi",
+                "/EHsc",
+                "/nologo",
+                "/Fe:${fileDirname}\\tictactoe.exe",
+                "${fileDirname}\\main.cpp",
+                "${fileDirname}\\TicTacToe.cpp"
+            ],
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "problemMatcher": ["$msCompile"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "Build the TicTacToe game using Microsoft cl.exe"
+        },
+        {
+            "label": "Build and Run Game",
+            "type": "shell",
+            "command": "cmd",
+            "args": [
+                "/c",
+                "cl.exe /EHsc /nologo main.cpp TicTacToe.cpp /Fe:tictactoe.exe && tictactoe.exe"
+            ],
+            "problemMatcher": ["$msCompile"],
+            "detail": "Build and run the TicTacToe game"
+        },
+        {
+            "label": "Build Tests (Catch2)",
+            "type": "shell",
+            "command": "cl.exe",
+            "args": [
+                "/Zi",
+                "/EHsc",
+                "/nologo",
+                "/I.",
+                "/Fe:${fileDirname}\\test_tictactoe.exe",
+                "${fileDirname}\\test_tictactoe_catch.cpp",
+                "${fileDirname}\\TicTacToe.cpp"
+            ],
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "problemMatcher": ["$msCompile"],
+            "detail": "Build unit tests with Catch2 (requires catch.hpp in project folder)"
+        },
+        {
+            "label": "Clean",
+            "type": "shell",
+            "command": "cmd",
+            "args": [
+                "/c",
+                "del /Q tictactoe.exe test_tictactoe.exe *.obj *.pdb 2>nul"
+            ],
+            "problemMatcher": [],
+            "detail": "Remove compiled files"
+        }
+    ]
+}
